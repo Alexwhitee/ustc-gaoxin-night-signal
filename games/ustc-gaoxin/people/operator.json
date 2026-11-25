@@ -1,0 +1,30 @@
+{
+  "id": "npc.operator",
+  "type": "actor/person/operator",
+  "name": {
+    "en": "Lin Ning",
+    "zh": "林宁"
+  },
+  "place": {
+    "on": "tile",
+    "map": "radio",
+    "x": 7,
+    "y": 3
+  },
+  "facing": "down",
+  "npc": {
+    "role": "operator",
+    "schedule": [],
+    "person": {
+      "lines": [
+        {
+          "key": "default",
+          "text": {
+            "en": "The lake carries sound farther at night.",
+            "zh": "夜里，湖上的声音传得远。"
+          }
+        }
+      ]
+    }
+  }
+}

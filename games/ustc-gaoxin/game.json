@@ -1,0 +1,70 @@
+{
+  "id": "ustc-gaoxin",
+  "name": {
+    "en": "Night Signal",
+    "zh": "午夜广播"
+  },
+  "version": "1",
+  "engine": "1",
+  "stdlib": true,
+  "modules": [
+    "classes"
+  ],
+  "seed": 103,
+  "start": {
+    "map": "campus",
+    "x": 52,
+    "y": 60
+  },
+  "origin": "campus",
+  "startHour": 19,
+  "terrainChars": {
+    ".": "grass",
+    "*": "flowers",
+    "=": "path",
+    "p": "paving",
+    "~": "water",
+    "X": "wall",
+    "f": "floor",
+    "D": "door",
+    "V": "void"
+  },
+  "params": {
+    "recovery": 0.5,
+    "safeFall": 1,
+    "fallDamage": 6,
+    "reach": 1,
+    "carry": 1,
+    "riseHour": 6,
+    "rest": 0.5
+  },
+  "player": {
+    "id": "player",
+    "type": "actor/person/player",
+    "name": {
+      "en": "You",
+      "zh": "你"
+    },
+    "place": {
+      "on": "none"
+    },
+    "facing": "left",
+    "tags": [
+      "faction:campus"
+    ],
+    "props": {
+      "hp": 24,
+      "maxHp": 24,
+      "atk": 3
+    },
+    "skillbar": [
+      "signal-pulse"
+    ]
+  },
+  "languages": {
+    "source": "en",
+    "translations": [
+      "zh"
+    ]
+  }
+}

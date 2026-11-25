@@ -1,0 +1,182 @@
+[
+  {
+    "id": "campus/operator",
+    "host": {
+      "type": "actor/person/operator"
+    },
+    "on": "impulse/handle",
+    "label": {
+      "en": "Speak to {target}",
+      "zh": "和{target}说话"
+    },
+    "tree": {
+      "do": [
+        {
+          "op": "news",
+          "kind": "talk"
+        },
+        {
+          "op": "quest"
+        }
+      ]
+    }
+  },
+  {
+    "id": "campus/training",
+    "host": {
+      "type": "actor/person/player"
+    },
+    "on": "impulse/notify",
+    "tree": {
+      "if": {
+        "param": {
+          "key": "what",
+          "cmp": "campus-training"
+        }
+      },
+      "then": {
+        "do": [
+          {
+            "op": "learn"
+          }
+        ]
+      },
+      "else": "inherit"
+    }
+  },
+  {
+    "id": "campus/note",
+    "host": {
+      "type": "fixture/campus/log"
+    },
+    "on": "impulse/handle",
+    "label": {
+      "en": "Read the maintenance note",
+      "zh": "查看检修记录"
+    },
+    "tree": {
+      "do": [
+        {
+          "op": "log",
+          "text": {
+            "en": "Interference measured at the east shore. I left a recorder by the rail.",
+            "zh": "干扰集中在东岸。我把录音机留在栏杆旁。"
+          }
+        },
+        {
+          "op": "news",
+          "kind": "talk"
+        }
+      ]
+    }
+  },
+  {
+    "id": "campus/recorder",
+    "host": {
+      "type": "fixture/campus/echo"
+    },
+    "on": "impulse/handle",
+    "label": {
+      "en": "Listen to the recorder",
+      "zh": "听录音"
+    },
+    "tree": {
+      "do": [
+        {
+          "op": "log",
+          "text": {
+            "en": "Two short bursts. A long one answers across the water.",
+            "zh": "两声短促的电流。隔着湖，又回了一声长的。"
+          }
+        },
+        {
+          "op": "news",
+          "kind": "talk"
+        }
+      ]
+    }
+  },
+  {
+    "id": "campus/sign",
+    "host": {
+      "type": "fixture/campus/sign"
+    },
+    "on": "impulse/handle",
+    "label": {
+      "en": "Read {target}",
+      "zh": "查看{target}"
+    },
+    "tree": {
+      "do": [
+        {
+          "op": "log",
+          "text": "@line"
+        }
+      ]
+    }
+  },
+  {
+    "id": "campus/beacon",
+    "host": {
+      "type": "fixture/campus/source"
+    },
+    "on": "impulse/handle",
+    "label": {
+      "en": "Switch on the beacon",
+      "zh": "打开信标"
+    },
+    "tree": {
+      "if": {
+        "all": [
+          {
+            "has": {
+              "role": "actor",
+              "tag": "skill:signal-pulse"
+            }
+          },
+          {
+            "not": {
+              "prop": {
+                "role": "host",
+                "key": "started",
+                "cmp": true
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "do": [
+          {
+            "op": "spawn",
+            "type": "actor/creature/echo",
+            "at": "host"
+          },
+          {
+            "op": "setProp",
+            "key": "started",
+            "value": true
+          },
+          {
+            "op": "log",
+            "text": {
+              "en": "The beacon answers. Something steps out of the static.",
+              "zh": "信标响了。有什么东西从杂音里走出来。"
+            }
+          }
+        ]
+      },
+      "else": {
+        "do": [
+          {
+            "op": "log",
+            "text": {
+              "en": "The beacon is quiet.",
+              "zh": "信标很安静。"
+            }
+          }
+        ]
+      }
+    }
+  }
+]

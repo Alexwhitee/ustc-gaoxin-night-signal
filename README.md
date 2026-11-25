@@ -1,4 +1,10 @@
-# OpenWorld RPG
+# 午夜广播 · Night Signal
+
+A pixel RPG set at USTC's Gaoxin campus. Investigate a nighttime radio signal in the solo story, or invite friends to a private 2–6 player room and solve two campus puzzles together.
+
+[Project site and solo demo](https://ustc-gaoxin-night-signal.pages.dev/) · [Player and hosting guide](https://ustc-gaoxin-night-signal.pages.dev/en/guide/) · [Local setup](games/ustc-gaoxin/README.md)
+
+## OpenWorld RPG
 
 [![check](https://github.com/SihanXU/openworld/actions/workflows/check.yml/badge.svg)](https://github.com/SihanXU/openworld/actions/workflows/check.yml)
 [![wiki](https://github.com/SihanXU/openworld/actions/workflows/wiki.yml/badge.svg)](https://github.com/SihanXU/openworld/actions/workflows/wiki.yml)

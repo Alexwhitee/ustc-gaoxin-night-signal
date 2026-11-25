@@ -1,0 +1,55 @@
+{
+  "map": {
+    "id": "radio",
+    "name": {
+      "en": "Campus radio room",
+      "zh": "校园电台"
+    },
+    "kind": "interior",
+    "light": "indoor",
+    "zone": "peaceful",
+    "music": "interior",
+    "width": 15,
+    "height": 9,
+    "rows": [
+      "XXXXXXXXXXXXXXX",
+      "XfffffffffffffX",
+      "XfffffffffffffX",
+      "XfffffffffffffX",
+      "XfffffffffffffX",
+      "XfffffffffffffX",
+      "XfffffffffffffX",
+      "XfffffffffffffX",
+      "XXXXXXXDXXXXXXX"
+    ],
+    "portals": [
+      {
+        "x": 7,
+        "y": 8,
+        "to": "campus",
+        "tx": 51,
+        "ty": 60,
+        "label": {
+          "en": "Library plaza",
+          "zh": "图教中心广场"
+        }
+      }
+    ]
+  },
+  "entities": [
+    {
+      "id": "radio.desk",
+      "type": "fixture/campus/table",
+      "place": {
+        "on": "tile",
+        "map": "radio",
+        "x": 7,
+        "y": 2
+      },
+      "name": {
+        "en": "Mixing desk",
+        "zh": "调音台"
+      }
+    }
+  ]
+}

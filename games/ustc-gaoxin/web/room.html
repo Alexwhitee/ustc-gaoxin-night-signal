@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#0e1a24">
+  <title>好友房间 · 午夜广播</title>
+  <link rel="stylesheet" href="./campus.css">
+</head>
+<body class="room-page">
+  <main id="game" aria-label="校园地图"></main>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="hud" class="room-ui" hidden>
+    <header class="room-bar surface">
+      <a href="./" id="leave">离开房间</a>
+      <output id="online" aria-live="polite"></output>
+      <button id="copy" type="button">复制邀请链接</button>
+    </header>
+    <section class="mission surface" aria-label="合作任务">
+      <strong>失准的信号</strong>
+      <p id="mission"></p>
+      <p id="clue" hidden></p>
+      <button id="read" type="button" hidden>读取录音</button>
+      <div id="signals" hidden aria-label="输入符号"></div>
+      <output id="notice" aria-live="polite"></output>
+    </section>
+    <details class="campus-map surface">
+      <summary>校园地图</summary>
+      <canvas id="map" width="300" height="238" aria-label="校园及队友位置"></canvas>
+      <div class="map-legend"><span>● 玩家</span><span>◆ 地标</span><span>■ 当前机关</span></div>
+    </details>
+    <details open class="chat surface">
+      <summary>房间聊天</summary>
+      <ol id="messages" aria-live="polite" aria-label="房间消息"></ol>
+      <form id="chat">
+        <label class="sr-only" for="message">消息</label>
+        <input id="message" maxlength="160" placeholder="给队友发消息" autocomplete="off" required>
+        <button type="submit">发送</button>
+      </form>
+    </details>
+    <div class="room-controls" aria-label="方向键">
+      <button data-dir="up" aria-label="向上">↑</button>
+      <button data-dir="left" aria-label="向左">←</button>
+      <button data-dir="down" aria-label="向下">↓</button>
+      <button data-dir="right" aria-label="向右">→</button>
+    </div>
+    <p class="controls-help">WASD / 方向键移动 · E 读取录音 · Enter 聊天</p>
+  </div>
+  <div id="entry" class="entry">
+    <form id="join" class="surface">
+      <a href="./">← 回到首页</a>
+      <h1>好友房间</h1>
+      <label for="name">昵称</label>
+      <input id="name" maxlength="18" autocomplete="nickname" placeholder="例如 湖边同学" required>
+      <button id="join-button" class="primary" type="submit" disabled>正在加载地图…</button>
+      <p id="join-status" role="status"></p>
+      <small>地图数据 © <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap 贡献者</a> · ODbL 1.0</small>
+    </form>
+  </div>
+  <script type="module" src="./room.ts"></script>
+</body>
+</html>

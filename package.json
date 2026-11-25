@@ -52,22 +52,30 @@
     "test:creator": "vitest run packages/ai/test/creator packages/ai/test/agent-infra packages/ai/test/executor-mcp packages/ai/test/jobs packages/ai/test/workspace packages/ai/test/source-version packages/runtime/test/creator packages/runtime/test/research-window packages/runtime/test/workshop packages/engine/test/creation-maps games/openworld/content/test/creation games/openworld/content/test/garden-species --maxWorkers 1 --testTimeout=120000",
     "test:creation": "vitest run packages/ai/test/research games/openworld/ai/test/research- games/openworld/ai/test/private-research games/openworld/content/test/research games/openworld/content/test/creation games/openworld/content/test/furniture-interaction games/openworld/content/test/npc-movement-status packages/engine/test/library-clone packages/engine/test/creation-maps packages/runtime/test/research-window packages/runtime/test/workshop packages/runtime/test/modder-save packages/runtime/test/menu-context packages/runtime/test/abilities packages/runtime/test/keymap packages/ai/test/art-review games/openworld/content/test/garden-species packages/ai/test/map-paint --maxWorkers 2",
     "typecheck": "npm run typecheck:game --silent && tsc -p packages/ai && tsc -p games/openworld/ai",
-    "typecheck:game": "tsc -p packages/engine && tsc -p packages/engine/test && tsc -p packages/stdlib && tsc -p packages/format && tsc -p games/starter && tsc -p packages/modules && tsc -p packages/bridge && tsc -p packages/runtime && tsc -p packages/editor && tsc -p games/openworld/content && tsc -p games/openworld/client && tsc -p games/openworld/tools && tsc -p games/openworld/wiki",
+    "typecheck:game": "tsc -p packages/engine && tsc -p packages/engine/test && tsc -p packages/stdlib && tsc -p packages/format && tsc -p games/starter && tsc -p packages/modules && tsc -p packages/bridge && tsc -p packages/runtime && tsc -p packages/editor && tsc -p games/openworld/content && tsc -p games/openworld/client && tsc -p games/openworld/tools && tsc -p games/openworld/wiki && tsc -p games/ustc-gaoxin",
     "check": "npm run typecheck && npm test",
     "wiki": "tsx games/openworld/wiki/src/serve.ts",
     "wiki:build": "tsx games/openworld/wiki/src/build.ts",
     "wiki:check": "tsx games/openworld/wiki/src/build.ts --check",
     "wiki:translate": "tsx games/openworld/wiki/src/translate.ts",
-    "test:ui": "npm run gen:world && playwright test"
+    "test:ui": "npm run gen:world && playwright test",
+    "campus:build": "tsx games/ustc-gaoxin/server/build.ts",
+    "campus:start": "tsx games/ustc-gaoxin/server/serve.ts",
+    "campus:check": "npm run game -- check games/ustc-gaoxin && tsc -p games/ustc-gaoxin && vitest run games/ustc-gaoxin/test",
+    "campus:site": "npm run campus:build && node games/ustc-gaoxin/site/build.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.3",
+    "@types/ws": "^8.18.2",
     "ajv": "^8.20.0",
     "ts-json-schema-generator": "^2.9.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.3.1",
     "vitest": "^5.0.2"
+  },
+  "dependencies": {
+    "ws": "^8.23.0"
   }
 }

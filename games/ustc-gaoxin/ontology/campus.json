@@ -1,0 +1,99 @@
+{
+  "factions": {
+    "campus": {
+      "name": "Campus",
+      "hostile": [
+        "echo"
+      ]
+    },
+    "echo": {
+      "name": "Echoes",
+      "hostile": [
+        "campus"
+      ]
+    }
+  },
+  "types": [
+    {
+      "id": "actor/person/operator",
+      "name": {
+        "en": "Radio operator",
+        "zh": "电台值班员"
+      },
+      "tags": [
+        "faction:campus"
+      ]
+    },
+    {
+      "id": "actor/creature/echo",
+      "name": {
+        "en": "Lakeside Echo",
+        "zh": "湖畔回声"
+      },
+      "tags": [
+        "faction:echo"
+      ],
+      "sprite": "creature:slime",
+      "props": {
+        "hp": 16,
+        "maxHp": 16,
+        "atk": 1,
+        "speed": 7
+      }
+    },
+    {
+      "id": "fixture/campus",
+      "name": "campus fixture"
+    },
+    {
+      "id": "fixture/campus/table",
+      "name": "mixing desk",
+      "sprite": "fixture:table",
+      "solid": true
+    },
+    {
+      "id": "fixture/campus/sign",
+      "name": "sign",
+      "sprite": "fixture:sign",
+      "props": {
+        "handsRange": 2
+      }
+    },
+    {
+      "id": "fixture/campus/log",
+      "name": "log",
+      "sprite": "fixture:sign",
+      "props": {
+        "handsRange": 2
+      }
+    },
+    {
+      "id": "fixture/campus/echo",
+      "name": "echo",
+      "sprite": "fixture:sign",
+      "props": {
+        "handsRange": 2
+      }
+    },
+    {
+      "id": "item/campus",
+      "name": "campus item"
+    },
+    {
+      "id": "item/campus/pin",
+      "name": {
+        "en": "Night Shift Badge",
+        "zh": "夜班徽章"
+      },
+      "sprite": "item:pin"
+    },
+    {
+      "id": "fixture/campus/source",
+      "name": "Lakeside beacon",
+      "sprite": "fixture:sign",
+      "props": {
+        "handsRange": 2
+      }
+    }
+  ]
+}
