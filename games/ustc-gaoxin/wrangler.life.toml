@@ -1,0 +1,18 @@
+name = "ustc-gaoxin-campus-life"
+main = "deploy/life-worker.mjs"
+compatibility_date = "2026-02-20"
+workers_dev = true
+
+[assets]
+directory = "./life-dist"
+binding = "ASSETS"
+html_handling = "none"
+run_worker_first = true
+
+[[durable_objects.bindings]]
+name = "CAMPUSES"
+class_name = "CampusLife"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CampusLife"]

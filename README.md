@@ -1,8 +1,14 @@
-# 午夜广播 · Night Signal
+# 高新日常 · Gaoxin Campus Life
+
+A top-down pixel campus game for 1–100 players. Share a campus invitation with classmates and spend the day in class, at the lake, or on a research project.
+
+[Project site](https://ustc-gaoxin-night-signal.pages.dev/) · [Player guide](https://ustc-gaoxin-night-signal.pages.dev/en/guide/) · [Local setup](games/ustc-gaoxin/README.md)
+
+## Night Signal
 
 A pixel RPG set at USTC's Gaoxin campus. Investigate a nighttime radio signal in the solo story, or invite friends to a private 2–6 player room and solve two campus puzzles together.
 
-[Project site and solo demo](https://ustc-gaoxin-night-signal.pages.dev/) · [Player and hosting guide](https://ustc-gaoxin-night-signal.pages.dev/en/guide/) · [Local setup](games/ustc-gaoxin/README.md)
+[Solo demo](https://ustc-gaoxin-night-signal.pages.dev/play/solo.html?lang=en)
 
 ## OpenWorld RPG
 

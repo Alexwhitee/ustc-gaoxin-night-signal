@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b2d25">
+  <link rel="icon" href="data:,">
+  <title>高新校区 · 校园生活</title>
+</head>
+<body>
+  <main id="world" aria-label="校园游戏"></main>
+  <div id="vignette"></div>
+  <section id="arrival" aria-labelledby="title">
+    <form id="entrance" autocomplete="off">
+      <p id="eyebrow">中国科学技术大学 · 高新校区</p>
+      <h1 id="title">高新日常</h1>
+      <p id="arrive-note">从宿舍出门。去上课、找人吃饭，或者一起完成一项研究。</p>
+      <label id="name-label" for="name">你的称呼</label>
+      <div class="name-line">
+        <input id="name" maxlength="18" required placeholder="同学">
+        <button class="primary" id="enter" type="submit" disabled>创建校园</button>
+      </div>
+      <p id="entrance-status" role="status"></p>
+      <p id="continue-row" hidden><a id="continue"></a></p>
+      <div class="arrival-footer"><span>1 – 100</span><a href="?lang=en" id="language">English</a></div>
+    </form>
+  </section>
+  <div id="hud" hidden>
+    <header class="hud-top">
+      <div class="location">
+        <span id="area"></span>
+        <div><strong id="clock"></strong> <span id="weather"></span></div>
+        <small id="online"></small>
+      </div>
+      <div class="day" id="event"></div>
+      <button id="share" class="pill" type="button"><kbd>I</kbd><span>邀请</span></button>
+    </header>
+    <div id="stage-message" role="status"></div>
+    <button class="context" id="use" type="button" hidden><kbd>E</kbd><span id="target"></span></button>
+    <footer class="hud-bottom">
+      <div class="vitals">
+        <span><label id="energy-title" for="energy">精力</label><meter id="energy" min="0" max="100" value="72"></meter></span>
+        <span><label id="full-title" for="fullness">饱腹</label><meter id="fullness" min="0" max="100" value="46"></meter></span>
+      </div>
+      <div class="tools">
+        <button id="map-toggle" class="pill" type="button"><kbd>M</kbd><span>地图与课表</span></button>
+        <button id="team-toggle" class="pill" type="button"><kbd>J</kbd><span>课题</span></button>
+        <button id="chat-toggle" class="pill" type="button"><kbd>T</kbd><span>聊天</span></button>
+        <button id="settings-toggle" class="pill" type="button" aria-label="设置">⚙</button>
+      </div>
+    </footer>
+  </div>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <header class="panel-top"><h2 id="panel-title"></h2><button type="button" id="close" aria-label="关闭">×</button></header>
+    <div id="panel-message" role="status"></div>
+    <div id="panel-body"></div>
+  </dialog>
+  <script type="module" src="./life/main.ts"></script>
+</body>
+</html>

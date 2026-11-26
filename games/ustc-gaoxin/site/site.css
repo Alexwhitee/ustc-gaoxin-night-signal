@@ -78,3 +78,18 @@ pre { max-width: 100%; overflow-x: auto; padding: 1rem; background: #0a161e; bor
   .guide aside nav { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
   .guide aside strong { grid-column: 1 / -1; }
 }
+
+.life-site {
+  --ground: #162820;
+  --rim: #455b4c;
+  --paper: #f7eddb;
+  --muted: #c2d2be;
+  --accent: #efd2a5;
+  background: var(--ground);
+  color: var(--paper);
+}
+.life-site .button { border-color: #f3ddb9; border-radius: .38rem; }
+.life-site .button:hover { background: #f5e6cd; }
+.life-site .art, .life-site .screen { background: #25382c; box-shadow: .65rem .65rem 0 #102019; }
+.life-site .field { background: #21352a; }
+html[lang=en] .life-site .hero h1 { font-size: clamp(3.1rem, 6.3vw, 5.8rem); }

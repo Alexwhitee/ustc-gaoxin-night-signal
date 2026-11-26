@@ -62,7 +62,9 @@
     "campus:build": "tsx games/ustc-gaoxin/server/build.ts",
     "campus:start": "tsx games/ustc-gaoxin/server/serve.ts",
     "campus:check": "npm run game -- check games/ustc-gaoxin && tsc -p games/ustc-gaoxin && vitest run games/ustc-gaoxin/test",
-    "campus:site": "npm run campus:build && node games/ustc-gaoxin/site/build.mjs"
+    "campus:site": "npm run campus:build && node games/ustc-gaoxin/site/build.mjs",
+    "campus:life:build": "tsx games/ustc-gaoxin/server/build-life.ts",
+    "campus:life:start": "wrangler dev -c games/ustc-gaoxin/wrangler.life.toml --ip 127.0.0.1 --port 4181"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",

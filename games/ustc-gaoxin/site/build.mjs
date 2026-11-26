@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { access, copyFile, cp, mkdir, rm, writeFile } from 'node:fs/promises'
-import { content, commands, repository } from './content.mjs'
+import { lifeContent, content, commands, repository } from './content.mjs'
 
 const routes = {
   'zh-CN': { home: '/', guide: '/guide/' },
@@ -9,6 +9,12 @@ const routes = {
 const languages = Object.keys(routes)
 const out = new URL('dist/', import.meta.url)
 const game = new URL('../dist/', import.meta.url)
+const lifeOrigin = process.env.GAOXIN_LIFE_URL ? new URL(process.env.GAOXIN_LIFE_URL) : null
+if (lifeOrigin) {
+  assert.equal(lifeOrigin.href, lifeOrigin.origin + '/', 'GAOXIN_LIFE_URL must be an origin ending in /')
+  assert(lifeOrigin.protocol === 'https:' || (lifeOrigin.protocol === 'http:' && ['localhost','127.0.0.1'].includes(lifeOrigin.hostname)),
+    'GAOXIN_LIFE_URL must use HTTPS or local HTTP')
+}
 const canonical = process.env.PROJECT_SITE_URL && new URL(process.env.PROJECT_SITE_URL)
 if (canonical) {
   assert.equal(canonical.href, canonical.origin + '/', 'PROJECT_SITE_URL must be an origin ending in /')
@@ -18,8 +24,10 @@ if (canonical) {
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
 const esc = value => value.replace(/[&<>"']/g, char => entities[char])
 const join = (items, render) => items.map(render).join('\n')
-const demo = lang => `/play/solo.html?lang=${lang === 'en' ? 'en' : 'zh'}`
-const playButton = (lang, copy) => `<a class="button" href="${demo(lang)}">${esc(copy.play)} <span aria-hidden="true">↗</span></a>`
+const locale = lang => lang === 'en' ? 'en' : 'zh'
+const oldDemo = lang => `/play/solo.html?lang=${locale(lang)}`
+const demo = lang => lifeOrigin ? new URL('life.html?lang=' + locale(lang), lifeOrigin).href : oldDemo(lang)
+const playButton = (lang, copy) => `<a class="button" href="${esc(demo(lang))}">${esc(copy.play)} <span aria-hidden="true">↗</span></a>`
 
 function home(lang, copy) {
   return `
@@ -31,14 +39,14 @@ function home(lang, copy) {
     <div class="actions">${playButton(lang, copy)}<a class="quiet" href="${routes[lang].guide}">${esc(copy.guide)} →</a></div>
   </div>
   <figure class="art">
-    <img src="/campus-night.png" alt="${esc(copy.heroAlt)}" width="560" height="448">
+    <img src="/${lifeOrigin ? 'life-lake.webp' : 'campus-night.png'}" alt="${esc(copy.heroAlt)}" width="${lifeOrigin ? 1600 : 560}" height="${lifeOrigin ? 900 : 448}">
     <figcaption>${esc(copy.heroCaption)}</figcaption>
   </figure>
 </section>
 <section class="field" id="experience" data-translated>
   <div class="wrap field-grid">
     <figure class="screen">
-      <img src="/campus-gameplay.png" alt="${esc(copy.gameplayAlt)}" width="1280" height="720" loading="lazy">
+      <img src="/${lifeOrigin ? 'life-gameplay.webp' : 'campus-gameplay.png'}" alt="${esc(copy.gameplayAlt)}" width="${lifeOrigin ? 1600 : 1280}" height="${lifeOrigin ? 900 : 720}" loading="lazy">
       <figcaption>${esc(copy.gameplayCaption)}</figcaption>
     </figure>
     <div class="field-copy">
@@ -71,7 +79,7 @@ function guide(lang, copy) {
 }
 
 function page(lang, kind) {
-  const copy = content[lang]
+  const copy = lifeOrigin ? { ...content[lang], ...lifeContent[lang] } : content[lang]
   const path = routes[lang][kind]
   const description = kind === 'home' ? copy.summary : copy.guideIntro
   const title = kind === 'home' ? `${copy.heading} · ${copy.campus}` : `${copy.guideTitle} · ${copy.brand}`
@@ -89,13 +97,14 @@ function page(lang, kind) {
   <link rel="stylesheet" href="/site.css">
   <script src="/site.js" defer></script>
 </head>
-<body>
+<body${lifeOrigin ? ' class="life-site"' : ''}>
   <a class="skip" href="#main">${esc(copy.skip)}</a>
   <header class="site-header">
     <div class="wrap topbar">
       <a class="brand" href="${routes[lang].home}"><span class="mark" aria-hidden="true">◉</span>${esc(copy.brand)}</a>
       <nav class="main-nav" aria-label="${esc(copy.navigation)}">
         <a href="${routes[lang].guide}"${kind === 'guide' ? ' aria-current="page"' : ''}>${esc(copy.guide)}</a>
+        ${lifeOrigin ? `<a href="${oldDemo(lang)}">${esc(copy.original)}</a>` : ''}
         <a href="${repository}">GitHub</a>
       </nav>
       <nav class="language" aria-label="${esc(copy.language)}">
@@ -121,6 +130,10 @@ for (const asset of ['solo.html', 'assets', 'game']) {
   await cp(new URL(asset, game), new URL('play/' + asset, out), { recursive: true })
 }
 
+if (lifeOrigin) for (const asset of ['life-lake.webp','life-gameplay.webp']) {
+  await copyFile(new URL(asset, import.meta.url), new URL(asset, out))
+}
+
 const pages = new Map(languages.flatMap(lang => Object.entries(routes[lang]).map(([kind, path]) => [path, page(lang, kind)])))
 const values = (html, attribute) => [...html.matchAll(new RegExp(`\\s${attribute}="([^"]*)"`, 'g'))].map(match => match[1])
 
@@ -141,4 +154,4 @@ for (const [path, html] of pages) {
   await mkdir(target, { recursive: true })
   await writeFile(new URL('index.html', target), html)
 }
-console.log(`Built ${pages.size} checked pages and the playable solo demo in ${out.pathname}`)
+console.log(`Built ${pages.size} checked pages in ${out.pathname}`)
