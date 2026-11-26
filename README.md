@@ -2,7 +2,7 @@
 
 A top-down pixel campus game for 1–100 players. Share a campus invitation with classmates and spend the day in class, at the lake, or on a research project.
 
-[Project site](https://ustc-gaoxin-night-signal.pages.dev/) · [Player guide](https://ustc-gaoxin-night-signal.pages.dev/en/guide/) · [Local setup](games/ustc-gaoxin/README.md)
+[Play online](https://ustc-gaoxin-campus-life.r3694211.workers.dev/life.html) · [Project site](https://ustc-gaoxin-night-signal.pages.dev/) · [Player guide](https://ustc-gaoxin-night-signal.pages.dev/en/guide/) · [Local setup](games/ustc-gaoxin/README.md)
 
 ## Night Signal
 

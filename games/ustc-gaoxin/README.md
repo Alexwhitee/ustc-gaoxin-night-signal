@@ -2,6 +2,8 @@
 
 ## Gaoxin Campus Life
 
+[Public multiplayer playtest](https://ustc-gaoxin-campus-life.r3694211.workers.dev/life.html) · [Project site](https://ustc-gaoxin-night-signal.pages.dev/)
+
 The campus-life preview is a top-down pixel simulation on the existing 150 × 119 Gaoxin campus map. A private invitation opens one shared campus for 1–100 players, with the residence, dining hall, library and methods classroom, academic building lab, and Yonghuai Lake connected on foot. Start alone or invite classmates to the same world.
 
 ### Run the campus-life preview
@@ -84,7 +86,7 @@ WRANGLER_SEND_METRICS=false wrangler deploy -c games/ustc-gaoxin/wrangler.life.t
 Use the HTTPS Worker origin printed by Wrangler as `GAOXIN_LIFE_URL`. The existing Pages project uses Direct Upload on its `main` production branch.
 
 ```sh
-GAOXIN_LIFE_URL=https://YOUR-WORKER.workers.dev/ PROJECT_SITE_URL=https://ustc-gaoxin-night-signal.pages.dev/ npm run campus:site
+GAOXIN_LIFE_URL=https://ustc-gaoxin-campus-life.r3694211.workers.dev/ PROJECT_SITE_URL=https://ustc-gaoxin-night-signal.pages.dev/ npm run campus:site
 WRANGLER_SEND_METRICS=false wrangler pages deploy games/ustc-gaoxin/site/dist --project-name ustc-gaoxin-night-signal --branch main
 ```
 
