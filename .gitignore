@@ -1,24 +1,11 @@
 node_modules/
 dist/
 life-dist/
-games/openworld/public/world/
-games/openworld/public/bundle.json
-*.log
-# the asset pack (assets/ninja-adventure) stays local
-/assets/*
-*.zip
-.DS_Store
-/var/
-/test-results/
-/playwright-report/
-.env
-games/openworld/wiki/out/
-games/openworld/wiki/out.tmp/
-games/openworld/wiki/out.old/
-__pycache__/
-games/openworld/project/
-packages/editor/desktop/release/
-# wrangler's cache when the site is deployed (site/wrangler.jsonc)
 .wrangler/
-
-# the project page's media, made by site/tools/media.mjs
+test-results/
+playwright-report/
+.env
+.env.*
+.dev.vars*
+*.log
+.DS_Store

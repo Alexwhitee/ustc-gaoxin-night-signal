@@ -20,8 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The art and audio in games/openworld/public/ are not covered by this license:
-the project's own art (assets/lsw/) is dedicated to the public domain under
-CC0 1.0, and the Ninja Adventure pack (assets/na/) is CC0 by its authors. The
-Fusion Pixel font in packages/runtime/src/fonts/ is under the SIL Open Font
-License 1.1 (see the license files beside it).
+The OpenWorld assets under games/starter/assets/lsw/ are CC0. The Ninja
+Adventure assets under games/starter/assets/na/ are CC0 by Pixel-boy and AAA:
+https://pixel-boy.itch.io/ninja-adventure-asset-pack

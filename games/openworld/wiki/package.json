@@ -1,1 +1,0 @@
-{ "name": "@openworld-game/wiki", "private": true, "type": "module", "main": "src/build.ts", "dependencies": { "marked": "^18.1.0" } }

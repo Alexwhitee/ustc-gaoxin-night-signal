@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": { "types": ["node", "vite/client"] },
-  "include": ["web", "server", "test", "vite.config.ts", "life", "vite.life.config.ts"]
+  "include": ["web", "server", "test", "life", "vite.life.config.ts"]
 }

@@ -1,6 +1,0 @@
-{
-  "schema": 1,
-  "providers": [
-    { "file": "stormforge.ts", "enabled": true }
-  ]
-}
